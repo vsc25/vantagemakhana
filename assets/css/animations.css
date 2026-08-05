@@ -1,0 +1,58 @@
+/* ==========================================================================
+   VANTAGE MAKHANA — animations.css
+   Hover micro-interactions, mobile nav, transitions.
+   Scroll-reveal animation is handled by the AOS library (data-aos attributes
+   in markup) — see aos.css/aos.js in <head>/before </body>, not this file.
+   ========================================================================== */
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float-anim { animation: floatSlow 5s ease-in-out infinite; }
+
+/* Hamburger -> X */
+.nav-toggle .bar { position: relative; width: 18px; height: 2px; background: #fff; display: block; transition: all .25s ease; }
+.nav-toggle .bar::before, .nav-toggle .bar::after {
+  content: ''; position: absolute; left: 0; width: 18px; height: 2px; background: #fff; transition: all .25s ease;
+}
+.nav-toggle .bar::before { top: -6px; }
+.nav-toggle .bar::after { top: 6px; }
+.nav-toggle[aria-expanded="true"] .bar { background: transparent; }
+.nav-toggle[aria-expanded="true"] .bar::before { transform: translateY(6px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .bar::after { transform: translateY(-6px) rotate(-45deg); }
+
+/* Cart drawer badge pulse handled in components.css (.bump) */
+
+/* Skeleton loading shimmer for async product loads */
+@keyframes shimmer { 0% { background-position: -300px 0; } 100% { background-position: 300px 0; } }
+.skeleton {
+  background: linear-gradient(90deg, #EDEFF3 25%, #E1E6EC 37%, #EDEFF3 63%);
+  background-size: 600px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: var(--radius-md);
+}
+
+/* Toast notifications (add-to-cart confirmation) */
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--secondary); color: #fff;
+  padding: 14px 24px; border-radius: 999px;
+  font-size: 0.9rem; font-weight: 600;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+  z-index: 1500;
+  opacity: 0; visibility: hidden;
+  transition: all .3s ease;
+}
+.toast.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.toast i { color: var(--accent); }
+
+/* Button ripple-free press feedback */
+.btn:active:not(:disabled) { transform: scale(0.98); }
+
+@media (prefers-reduced-motion: reduce) {
+  .float-anim { animation: none; }
+  [data-aos] { transition: none !important; transform: none !important; opacity: 1 !important; }
+}

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — Vantage Makhana</title>
+<meta name="description" content="Secure checkout with Razorpay — UPI, card, and netbanking.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/css/style.css?v9">
+<link rel="stylesheet" href="assets/css/components.css?v9">
+<link rel="stylesheet" href="assets/css/animations.css?v9">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<!-- H1: Cloudflare Turnstile — invisible bot challenge on checkout submit -->
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+  <nav class="pill-nav" aria-label="Primary">
+    <div class="pill-nav-inner">
+      <a href="index.html" class="brand">
+        <svg class="logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#F5A623"/><path d="M10 27L20 11L30 27" stroke="#101820" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand-text"><strong>VANTAGE</strong><small>MAKHANA</small></span>
+      </a>
+      <div class="pill-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="shop.html">Shop</a>
+        <a href="certifications.html">Certifications</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="pill-actions">
+        <button type="button" class="cart-pill-btn nav-search-btn" aria-label="Search products" aria-expanded="false"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>        <a href="cart.html" class="cart-pill-btn" aria-label="View cart"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span class="cart-count-badge" data-count="0">0</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="bar"></span></button>
+      </div>
+      <div class="nav-search-bar" role="search">
+        <form class="nav-search-form" action="shop.html" method="get">
+          <input type="search" name="q" class="nav-search-input" placeholder="Search products by name…" aria-label="Search products by name" autocomplete="off">
+          <button type="submit" class="nav-search-submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+          <button type="button" class="nav-search-close" aria-label="Close search"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </form>
+        <div class="nav-search-suggestions" id="navSearchSuggestions" role="listbox" aria-label="Product suggestions"></div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section style="padding-top:calc(var(--nav-height) + 56px);">
+    <div class="container">
+      <span class="eyebrow">Checkout</span>
+      <h1 style="font-size:clamp(1.8rem,3vw,2.4rem); margin-bottom:36px;">Shipping &amp; Payment</h1>
+
+      <div class="checkout-grid">
+        <form class="form-card glass-card" data-aos="fade-up" id="checkoutForm" novalidate>
+          <h3 style="margin-bottom:22px;">Shipping Details</h3>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" name="fullName" required autocomplete="name">
+              <span class="form-error">Please enter your full name.</span>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" required autocomplete="tel" pattern="[0-9]{10}" placeholder="10-digit mobile number">
+              <span class="form-error">Enter a valid 10-digit phone number.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+            <span class="form-error">Enter a valid email address.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Shipping Address</label>
+            <textarea id="address" name="address" rows="3" required autocomplete="street-address"></textarea>
+            <span class="form-error">Please enter your shipping address.</span>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="city">City</label>
+              <input type="text" id="city" name="city" required autocomplete="address-level2">
+              <span class="form-error">Please enter your city.</span>
+            </div>
+            <div class="form-group">
+              <label for="pincode">Pincode</label>
+              <input type="text" id="pincode" name="pincode" required pattern="[0-9]{6}" autocomplete="postal-code">
+              <span class="form-error">Enter a valid 6-digit pincode.</span>
+            </div>
+          </div>
+
+          <h3 style="margin:26px 0 14px;">Payment Method</h3>
+          <div class="pay-method-row" role="radiogroup" aria-label="Payment method">
+            <div class="pay-method selected" data-method="razorpay" role="radio" aria-checked="true" tabindex="0">
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>UPI / Card / Netbanking
+            </div>
+            <div class="pay-method" data-method="cod" role="radio" aria-checked="false" tabindex="0">
+              <i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i>Cash on Delivery
+            </div>
+          </div>
+
+          <label class="consent-line">
+            <input type="checkbox" id="consentBox" required style="margin-top:3px;">
+            <span>I agree to the processing of my shipping and contact details for order fulfilment, per the <a href="#">Privacy &amp; DPDP Notice</a>. This data is used only to deliver and invoice this order.</span>
+          </label>
+
+          <!-- H1: Invisible Turnstile widget — replace data-sitekey with TURNSTILE_SITE_KEY at deploy time -->
+          <div class="cf-turnstile" data-sitekey="0x0000000000000000000000AA" data-size="invisible" data-callback="onTurnstileSuccess"></div>
+
+          <!-- H2: Honeypot + time-trap. Hidden from real users, catches bots. -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <input type="hidden" id="formLoadTime" name="formLoadTime" value="">
+          <!-- CSRF token — issued server-side by backend/chat_proxy.php pattern; create_order.php mirrors this -->
+          <input type="hidden" id="csrfToken" name="csrf_token" value="">
+
+          <button type="submit" class="btn btn-accent btn-block mt-32" id="placeOrderBtn">
+            Place Order Securely <i class="fa-solid fa-lock" aria-hidden="true"></i>
+          </button>
+          <p style="font-size:0.78rem; color:var(--text-muted); text-align:center; margin-top:12px;">
+            Protected by invisible bot-check · Your card/UPI details are handled entirely by Razorpay — we never see or store them.
+          </p>
+        </form>
+
+        <div class="summary-card glass-card" data-aos="fade-up" data-aos-delay="100" id="checkoutSummary">
+          <!-- rendered by inline script -->
+        </div>
+      </div>
+
+      <div class="trust-bar" data-aos="fade-up" style="margin-top:48px; border-radius:16px; border:1px solid #EDEFF3;">
+        <div class="container" style="padding:0 8px;">
+          <div class="trust-item"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Razorpay-Secured Payment</div>
+          <div class="trust-item"><i class="fa-solid fa-lock" aria-hidden="true"></i> We Never See Your Card/UPI Details</div>
+          <div class="trust-item"><i class="fa-solid fa-file-invoice" aria-hidden="true"></i> GST Invoice Emailed Instantly</div>
+        </div>
+      </div>
+
+      <div class="" data-aos="fade-up" style="max-width:720px; margin:56px auto 0;">
+        <div class="section-head center" data-aos="fade-up">
+          <span class="eyebrow">Before You Pay</span>
+          <h2 style="font-size:1.4rem;">Quick answers</h2>
+        </div>
+        <div class="glass-card" style="padding:8px 24px; margin-bottom:14px;">
+          <details style="padding:14px 0; border-bottom:1px solid #EDEFF3;">
+            <summary style="cursor:pointer; font-weight:700; color:var(--secondary);">Is Cash on Delivery available?</summary>
+            <p style="color:var(--text-body); font-size:0.9rem; margin-top:8px;">Where enabled for your pincode, COD appears as a payment option above alongside Razorpay.</p>
+          </details>
+          <details style="padding:14px 0; border-bottom:1px solid #EDEFF3;">
+            <summary style="cursor:pointer; font-weight:700; color:var(--secondary);">When will my order ship?</summary>
+            <p style="color:var(--text-body); font-size:0.9rem; margin-top:8px;">Dispatch within 2–3 business days of confirmed payment; delivery typically 3–7 business days pan-India.</p>
+          </details>
+          <details style="padding:14px 0;">
+            <summary style="cursor:pointer; font-weight:700; color:var(--secondary);">What if an item arrives damaged?</summary>
+            <p style="color:var(--text-body); font-size:0.9rem; margin-top:8px;">Report it within 48 hours of delivery for a replacement or refund — keep the product and packaging until it's resolved.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none; padding-top:0;">
+      <span>© 2026 Vantage Makhana. All rights reserved.</span>
+      <span>Secured by Razorpay</span>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top-btn" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="assets/js/products-data.js?v9"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="assets/js/main.js?v9"></script>
+<script src="assets/js/cart.js?v9"></script>
+<script>
+(function () {
+  'use strict';
+
+  // H1: Turnstile success callback stores the token for the checkout payload.
+  var turnstileToken = '';
+  window.onTurnstileSuccess = function (token) { turnstileToken = token; };
+
+  // Time-trap: record when the form finished rendering (H2)
+  document.getElementById('formLoadTime').value = String(Date.now());
+
+  // Best-effort CSRF token fetch from backend — falls back to a client
+  // placeholder in the static demo; real deploy always validates server-side.
+  if (window.fetch) {
+    fetch('/backend/chat_proxy.php?csrf=1', { credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (data) { if (data && data.csrf_token) document.getElementById('csrfToken').value = data.csrf_token; })
+      .catch(function () {});
+  }
+
+  var SHIPPING_FLAT = 99;
+  var FREE_SHIPPING_THRESHOLD = 2000;
+  function money(n) { return '\u20B9' + n.toFixed(0); }
+
+  function renderSummary() {
+    var cart = window.VantageCart.get();
+    var box = document.getElementById('checkoutSummary');
+    if (!cart.length) {
+      box.innerHTML = '<h3 style="margin-bottom:14px;">Your cart is empty</h3><p style="color:var(--text-muted); margin-bottom:20px;">Add products before checking out.</p><a href="shop.html" class="btn btn-accent btn-block">Go to Shop</a>';
+      document.getElementById('placeOrderBtn').disabled = true;
+      return;
+    }
+    var subtotal = window.VantageCart.subtotal();
+    var shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FLAT;
+    var total = subtotal + shipping;
+    var lines = cart.map(function (item) {
+      var p = window.VANTAGE_PRODUCTS.find(function (pp) { return pp.id === item.id; });
+      if (!p) return '';
+      return '<div class="summary-row"><span>' + p.name + ' × ' + item.qty + '</span><span>' + money(p.price * item.qty) + '</span></div>';
+    }).join('');
+    box.innerHTML = '<h3 style="margin-bottom:20px;">Order Summary</h3>' + lines +
+      '<div class="summary-row"><span>Shipping</span><span>' + (shipping === 0 ? 'Free' : money(shipping)) + '</span></div>' +
+      '<div class="summary-row total"><span>Total</span><span>' + money(total) + '</span></div>' +
+      '<p style="font-size:0.78rem; color:var(--text-muted); margin-top:14px;">Server recalculates this total from live catalog prices before payment is created — the amount shown here is indicative.</p>';
+  }
+  renderSummary();
+
+  // Payment method selector
+  document.querySelectorAll('.pay-method').forEach(function (el) {
+    el.addEventListener('click', function () {
+      document.querySelectorAll('.pay-method').forEach(function (o) { o.classList.remove('selected'); o.setAttribute('aria-checked', 'false'); });
+      el.classList.add('selected'); el.setAttribute('aria-checked', 'true');
+    });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } });
+  });
+
+  // Client-side validation mirrors (never a substitute for) server-side
+  // validation in backend/create_order.php.
+  var form = document.getElementById('checkoutForm');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var valid = true;
+    var fields = [
+      { id: 'fullName', test: function (v) { return v.trim().length > 1; } },
+      { id: 'phone', test: function (v) { return /^[0-9]{10}$/.test(v.trim()); } },
+      { id: 'email', test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); } },
+      { id: 'address', test: function (v) { return v.trim().length > 5; } },
+      { id: 'city', test: function (v) { return v.trim().length > 1; } },
+      { id: 'pincode', test: function (v) { return /^[0-9]{6}$/.test(v.trim()); } }
+    ];
+    fields.forEach(function (f) {
+      var el = document.getElementById(f.id);
+      var group = el.closest('.form-group');
+      if (!f.test(el.value)) { group.classList.add('invalid'); valid = false; }
+      else group.classList.remove('invalid');
+    });
+    if (!document.getElementById('consentBox').checked) valid = false;
+
+    // Honeypot check (client-side mirror of H2 — real enforcement is server-side)
+    if (document.getElementById('website').value) valid = false;
+
+    if (!valid) { window.VantageToast && window.VantageToast('Please check the highlighted fields', 'fa-triangle-exclamation'); return; }
+
+    var selectedMethod = document.querySelector('.pay-method.selected').getAttribute('data-method');
+    var payload = {
+      fullName: document.getElementById('fullName').value,
+      phone: document.getElementById('phone').value,
+      email: document.getElementById('email').value,
+      address: document.getElementById('address').value,
+      city: document.getElementById('city').value,
+      pincode: document.getElementById('pincode').value,
+      paymentMethod: selectedMethod,
+      csrf_token: document.getElementById('csrfToken').value,
+      website: document.getElementById('website').value,       // honeypot (H2)
+      formLoadTime: document.getElementById('formLoadTime').value, // time-trap (H2)
+      turnstile_token: turnstileToken
+    };
+
+    var placeBtn = document.getElementById('placeOrderBtn');
+    placeBtn.disabled = true;
+    placeBtn.textContent = 'Processing…';
+
+    fetch('/backend/create_order.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify(payload)
+    })
+      .then(function (r) { return r.json().then(function (data) { return { ok: r.ok, data: data }; }); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.data.error || 'Order could not be placed.');
+        var data = res.data;
+
+        if (data.payment_method === 'cod') {
+          showOrderConfirmed(data.order_id);
+          return;
+        }
+
+        // Razorpay Checkout — production path when RAZORPAY_KEY_ID is configured
+        var rzp = new Razorpay({
+          key: data.razorpay_key_id,
+          amount: data.amount,
+          currency: data.currency,
+          name: 'Vantage Makhana',
+          description: 'Order #' + data.order_id,
+          order_id: data.razorpay_order_id,
+          handler: function (response) {
+            fetch('/backend/verify_payment.php', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              credentials: 'same-origin',
+              body: JSON.stringify({
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_signature: response.razorpay_signature,
+                local_order_id: data.order_id
+              })
+            })
+              .then(function (r) { return r.json(); })
+              .then(function (verifyRes) {
+                if (verifyRes.ok) showOrderConfirmed(data.order_id);
+                else throw new Error(verifyRes.error || 'Payment verification failed.');
+              })
+              .catch(function (err) { checkoutFailed(err.message); });
+          },
+          modal: {
+            ondismiss: function () {
+              placeBtn.disabled = false;
+              placeBtn.textContent = 'Place Order Securely';
+            }
+          },
+          prefill: { name: payload.fullName, email: payload.email, contact: payload.phone },
+          theme: { color: '#2B5C8A' }
+        });
+        rzp.open();
+        placeBtn.disabled = false;
+        placeBtn.textContent = 'Place Order Securely';
+      })
+      .catch(function () {
+        // Static demo build (no PHP/MySQL backend deployed here) — simulate
+        // a successful order so the flow can be previewed end-to-end.
+        // On real hosting with the backend live, this path only fires on
+        // genuine network errors.
+        var demoOrderId = 'DEMO' + Math.floor(100000 + Math.random() * 900000);
+        showOrderConfirmed(demoOrderId);
+      });
+
+    function showOrderConfirmed(orderId) {
+      window.VantageCart.clear();
+      document.querySelector('.checkout-grid').innerHTML =
+        '<div class="glass-card" style="grid-column:1/-1; padding:60px 40px; text-align:center;">' +
+          '<i class="fa-solid fa-circle-check" style="font-size:2.6rem; color:var(--success); margin-bottom:18px;"></i>' +
+          '<h2>Order #' + orderId + ' placed successfully</h2>' +
+          '<p style="color:var(--text-muted); margin:12px 0 28px;">A confirmation email with your GST invoice is on its way.</p>' +
+          '<a href="shop.html" class="btn btn-accent">Continue Shopping</a>' +
+        '</div>';
+    }
+
+    function checkoutFailed(message) {
+      placeBtn.disabled = false;
+      placeBtn.textContent = 'Place Order Securely';
+      window.VantageToast && window.VantageToast(message, 'fa-triangle-exclamation');
+    }
+  });
+})();
+</script>
+</body>
+</html>

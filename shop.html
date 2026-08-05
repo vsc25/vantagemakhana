@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop — Vantage Makhana</title>
+<meta name="description" content="Browse roasted &amp; flavored makhana, raw phool makhana grades, makhana flour, and bulk supply with live pricing and stock status.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/css/style.css?v9">
+<link rel="stylesheet" href="assets/css/components.css?v9">
+<link rel="stylesheet" href="assets/css/animations.css?v9">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+  <nav class="pill-nav" aria-label="Primary">
+    <div class="pill-nav-inner">
+      <a href="index.html" class="brand">
+        <svg class="logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#F5A623"/>
+          <path d="M10 27L20 11L30 27" stroke="#101820" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text"><strong>VANTAGE</strong><small>MAKHANA</small></span>
+      </a>
+      <div class="pill-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="shop.html" aria-current="page">Shop</a>
+        <a href="certifications.html">Certifications</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="pill-actions">
+        <button type="button" class="cart-pill-btn nav-search-btn" aria-label="Search products" aria-expanded="false"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>        <a href="cart.html" class="cart-pill-btn" aria-label="View cart">
+          <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+          <span class="cart-count-badge" data-count="0">0</span>
+        </a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="bar"></span></button>
+      </div>
+      <div class="nav-search-bar" role="search">
+        <form class="nav-search-form" action="shop.html" method="get">
+          <input type="search" name="q" class="nav-search-input" placeholder="Search products by name…" aria-label="Search products by name" autocomplete="off">
+          <button type="submit" class="nav-search-submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+          <button type="button" class="nav-search-close" aria-label="Close search"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </form>
+        <div class="nav-search-suggestions" id="navSearchSuggestions" role="listbox" aria-label="Product suggestions"></div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section style="padding-top:calc(var(--nav-height) + 64px); padding-bottom:40px;">
+    <div class="container" data-aos="fade-up">
+      <span class="eyebrow">Shop</span>
+      <h1 style="font-size:clamp(1.8rem,3vw,2.6rem);">Full Product Catalog</h1>
+      <p style="color:var(--text-muted); max-width:620px; margin-top:10px;">Live pricing and stock status on every listing — out-of-stock items automatically hide the buy button. Every order ships with a GST invoice and is protected by secure Razorpay checkout.</p>
+      <div class="trust-item" style="margin-top:20px; display:inline-flex;"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Bulk or dealer-quantity orders? <a href="contact.html" style="color:var(--primary); font-weight:700; margin-left:4px;">Contact us for a quote</a></div>
+    </div>
+  </section>
+
+  <section class="section-decor" style="padding-top:0; padding-bottom:56px;">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <span class="eyebrow">Browse</span>
+        <h2 style="font-size:1.5rem;">Shop by Category</h2>
+      </div>
+      <div class="cert-grid" id="categoryTiles">
+        <button class="glass-card cert-card" data-aos="fade-up" data-cat-filter="Roasted & Flavored Makhana" style="border:none; cursor:pointer;">
+          <div class="cert-icon"><i class="fa-solid fa-fire" aria-hidden="true"></i></div>
+          <h3 style="font-size:0.92rem;">Roasted &amp; Flavored Makhana</h3>
+        </button>
+        <button class="glass-card cert-card" data-aos="fade-up" data-aos-delay="100" data-cat-filter="Raw Makhana Grades" style="border:none; cursor:pointer;">
+          <div class="cert-icon"><i class="fa-solid fa-seedling" aria-hidden="true"></i></div>
+          <h3 style="font-size:0.92rem;">Raw Makhana Grades</h3>
+        </button>
+        <button class="glass-card cert-card" data-aos="fade-up" data-aos-delay="200" data-cat-filter="Makhana Flour & Powder" style="border:none; cursor:pointer;">
+          <div class="cert-icon"><i class="fa-solid fa-wheat-awn" aria-hidden="true"></i></div>
+          <h3 style="font-size:0.92rem;">Makhana Flour &amp; Powder</h3>
+        </button>
+        <button class="glass-card cert-card" data-aos="fade-up" data-aos-delay="300" data-cat-filter="Bulk & Export Supply" style="border:none; cursor:pointer;">
+          <div class="cert-icon"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i></div>
+          <h3 style="font-size:0.92rem;">Bulk &amp; Export Supply</h3>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-decor" style="padding-top:0;">
+    <div class="container">
+      <div class="shop-toolbar">
+        <div class="filter-chips" role="group" aria-label="Filter by category">
+          <button class="filter-chip active" data-filter="all">All</button>
+          <button class="filter-chip" data-filter="Roasted & Flavored Makhana">Roasted &amp; Flavored Makhana</button>
+          <button class="filter-chip" data-filter="Raw Makhana Grades">Raw Makhana Grades</button>
+          <button class="filter-chip" data-filter="Makhana Flour & Powder">Makhana Flour &amp; Powder</button>
+          <button class="filter-chip" data-filter="Bulk & Export Supply">Bulk &amp; Export Supply</button>
+        </div>
+        <select class="sort-select" id="sortSelect" aria-label="Sort products">
+          <option value="default">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name-asc">Name: A–Z</option>
+        </select>
+      </div>
+
+      <div class="search-status-bar" id="searchStatusBar" style="display:none; align-items:center; gap:10px; margin-bottom:18px; padding:12px 18px; background:#F1F4F8; border-radius:12px; font-size:0.92rem; color:var(--text-body);">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <span id="searchStatusText"></span>
+        <button type="button" id="searchClearBtn" style="margin-left:auto; background:none; border:none; color:var(--primary); font-weight:700; cursor:pointer; font-size:0.9rem;">Clear <i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+
+      <div class="product-grid" id="productGrid" aria-live="polite">
+        <!-- rendered by shop.js inline below -->
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-bar" data-aos="fade-up" style="border-top:1px solid #EDEFF3; border-bottom:none;">
+    <div class="container">
+      <div class="trust-item"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i> 2–3 Day Dispatch</div>
+      <div class="trust-item"><i class="fa-solid fa-lock" aria-hidden="true"></i> Secure Razorpay Checkout</div>
+      <div class="trust-item"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> 48-Hr Damage Reporting Window</div>
+      <div class="trust-item"><i class="fa-solid fa-file-invoice" aria-hidden="true"></i> GST Invoice, Every Order</div>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="cta-band" data-aos="fade-up">
+        <div>
+          <h2>Can't find what you're looking for?</h2>
+          <p>Our catalog covers the essentials — for custom flavours, Suta grading, or bulk quantities, our team can help directly.</p>
+        </div>
+        <a href="contact.html" class="btn btn-accent">Contact Us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">
+          <svg class="logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#F5A623"/><path d="M10 27L20 11L30 27" stroke="#101820" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>VANTAGE MAKHANA</span>
+        </div>
+        <p class="footer-desc">Growing, roasting, and packing premium phool makhana, flavored fox nut snacks, and makhana flour from Mithila, Bihar.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Navigate</h4><ul>
+        <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="shop.html">Shop</a></li>
+        <li><a href="certifications.html">Certifications</a></li><li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Account</h4><ul>
+        <li><a href="cart.html">Cart</a></li><li><a href="checkout.html">Checkout</a></li>
+        <li><a href="#">Terms of Service</a></li><li><a href="#">Privacy Policy</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul>
+        <li>hello@vantagemakhana.example</li><li>+91 00000 00000</li><li>Patna, Bihar, India</li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Vantage Makhana. All rights reserved.</span>
+      <a href="https://crosscloudai.com" target="_blank" rel="noopener noreferrer" class="footer-credit-link">Built by CrossCloudAI</a>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top-btn" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+
+<button class="ai-bubble" aria-label="Open chat assistant" aria-expanded="false">
+  <i class="fa-solid fa-robot" aria-hidden="true"></i><span class="ping" aria-hidden="true"></span>
+</button>
+<div class="ai-panel" role="dialog" aria-modal="true" aria-label="Chat assistant" aria-hidden="true">
+  <div class="ai-panel-head">
+    <div class="who"><span class="dot" aria-hidden="true"></span><div><strong>Vantage Assistant</strong><br><small>Product Q&amp;A · usually replies instantly</small></div></div>
+    <button class="ai-panel-close" aria-label="Close chat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  </div>
+  <div class="ai-lang-toggle">
+    <button type="button" data-lang="en" class="active">English</button>
+    <button type="button" data-lang="hi">Hinglish</button>
+  </div>
+  <div class="ai-body"></div>
+  <div class="ai-chip-row"></div>
+  <form class="ai-input-form"><div class="ai-input-row">
+    <input type="text" placeholder="Ask about a product or policy…" aria-label="Type your message">
+    <button type="submit" aria-label="Send"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+  </div></form>
+</div>
+
+<script src="assets/js/products-data.js?v9"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="assets/js/main.js?v9"></script>
+<script src="assets/js/cart.js?v9"></script>
+<script src="assets/js/chatflow.js?v9"></script>
+<script src="assets/js/widget.js?v9"></script>
+<script>
+(function () {
+  'use strict';
+  var grid = document.getElementById('productGrid');
+  var chips = document.querySelectorAll('.filter-chip');
+  var sortSelect = document.getElementById('sortSelect');
+  var statusBar = document.getElementById('searchStatusBar');
+  var statusText = document.getElementById('searchStatusText');
+  var clearBtn = document.getElementById('searchClearBtn');
+  var activeFilter = 'all';
+  var searchQuery = (new URLSearchParams(window.location.search).get('q') || '').trim();
+
+  function cardHtml(p) {
+    var stockBadge = p.stock === 0
+      ? '<span class="badge badge-outstock">Out of Stock</span>'
+      : (p.stock <= 10 ? '<span class="badge badge-lowstock">Low Stock</span>' : '<span class="badge badge-instock">In Stock</span>');
+    var btnDisabled = p.stock === 0 ? 'disabled' : '';
+    return '' +
+      '<div class="product-card" data-aos="fade-up" data-category="' + p.category + '">' +
+        '<a href="product.html?slug=' + p.slug + '" class="thumb">' +
+          '<img src="' + p.image + '" alt="' + p.name + '" loading="lazy">' +
+          stockBadge +
+        '</a>' +
+        '<div class="info">' +
+          '<span class="cat">' + p.category + '</span>' +
+          '<h3><a href="product.html?slug=' + p.slug + '">' + p.name + '</a></h3>' +
+          '<div class="price-row">' +
+            '<div class="price">\u20B9' + p.price + ' <small>/ ' + p.unit + '</small></div>' +
+            '<button class="add-cart-btn" data-add-to-cart="' + p.id + '" ' + btnDisabled + ' aria-label="Add ' + p.name + ' to cart"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i></button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function updateStatusBar() {
+    if (searchQuery) {
+      statusText.textContent = 'Showing results for \u201C' + searchQuery + '\u201D';
+      statusBar.style.display = 'flex';
+    } else {
+      statusBar.style.display = 'none';
+    }
+  }
+
+  function render() {
+    var list = window.VANTAGE_PRODUCTS.slice();
+    if (activeFilter !== 'all') list = list.filter(function (p) { return p.category === activeFilter; });
+
+    if (searchQuery) {
+      var q = searchQuery.toLowerCase();
+      list = list.filter(function (p) {
+        return p.name.toLowerCase().indexOf(q) !== -1 || p.category.toLowerCase().indexOf(q) !== -1;
+      });
+    }
+
+    var sortVal = sortSelect.value;
+    if (sortVal === 'price-asc') list.sort(function (a, b) { return a.price - b.price; });
+    if (sortVal === 'price-desc') list.sort(function (a, b) { return b.price - a.price; });
+    if (sortVal === 'name-asc') list.sort(function (a, b) { return a.name.localeCompare(b.name); });
+
+    updateStatusBar();
+
+    grid.innerHTML = list.length ? list.map(cardHtml).join('') :
+      '<div class="glass-card" style="grid-column:1/-1; text-align:center; padding:48px 24px;">' +
+        '<i class="fa-solid fa-magnifying-glass" style="font-size:1.6rem; color:var(--text-muted); margin-bottom:14px; display:block;" aria-hidden="true"></i>' +
+        '<h3 style="margin-bottom:8px;">No products match your search</h3>' +
+        '<p style="color:var(--text-body); font-size:0.94rem;">Try a different term, or browse the full catalog below.</p>' +
+      '</div>';
+    bindAddButtons();
+    window.VantageObserveReveals && window.VantageObserveReveals();
+  }
+
+  function bindAddButtons() {
+    grid.querySelectorAll('[data-add-to-cart]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        var id = parseInt(btn.getAttribute('data-add-to-cart'), 10);
+        var product = window.VANTAGE_PRODUCTS.find(function (p) { return p.id === id; });
+        var ok = window.VantageCart.add(id, 1);
+        if (ok) window.VantageToast(product.name + ' added to cart', 'fa-cart-shopping');
+        else window.VantageToast('That item is currently out of stock', 'fa-triangle-exclamation');
+      });
+    });
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeFilter = chip.getAttribute('data-filter');
+      render();
+    });
+  });
+  sortSelect.addEventListener('change', render);
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function () {
+      searchQuery = '';
+      var navInput = document.querySelector('.nav-search-input');
+      if (navInput) navInput.value = '';
+      history.replaceState(null, '', 'shop.html');
+      render();
+    });
+  }
+
+  // Nav search bar dispatches this when submitted while already on shop.html
+  document.addEventListener('vantage:navsearch', function (e) {
+    searchQuery = (e.detail && e.detail.q || '').trim();
+    history.replaceState(null, '', 'shop.html' + (searchQuery ? '?q=' + encodeURIComponent(searchQuery) : ''));
+    render();
+    grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // Category tiles — same filter, plus scroll to the grid
+  document.querySelectorAll('[data-cat-filter]').forEach(function (tile) {
+    tile.addEventListener('click', function () {
+      var cat = tile.getAttribute('data-cat-filter');
+      chips.forEach(function (c) { c.classList.toggle('active', c.getAttribute('data-filter') === cat); });
+      activeFilter = cat;
+      render();
+      grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

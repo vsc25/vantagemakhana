@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart — Vantage Makhana</title>
+<meta name="description" content="Review items in your cart before checkout.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/css/style.css?v9">
+<link rel="stylesheet" href="assets/css/components.css?v9">
+<link rel="stylesheet" href="assets/css/animations.css?v9">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+  <nav class="pill-nav" aria-label="Primary">
+    <div class="pill-nav-inner">
+      <a href="index.html" class="brand">
+        <svg class="logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#F5A623"/><path d="M10 27L20 11L30 27" stroke="#101820" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand-text"><strong>VANTAGE</strong><small>MAKHANA</small></span>
+      </a>
+      <div class="pill-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="shop.html">Shop</a>
+        <a href="certifications.html">Certifications</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="pill-actions">
+        <button type="button" class="cart-pill-btn nav-search-btn" aria-label="Search products" aria-expanded="false"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>        <a href="cart.html" class="cart-pill-btn" aria-current="page" aria-label="View cart"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span class="cart-count-badge" data-count="0">0</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="bar"></span></button>
+      </div>
+      <div class="nav-search-bar" role="search">
+        <form class="nav-search-form" action="shop.html" method="get">
+          <input type="search" name="q" class="nav-search-input" placeholder="Search products by name…" aria-label="Search products by name" autocomplete="off">
+          <button type="submit" class="nav-search-submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+          <button type="button" class="nav-search-close" aria-label="Close search"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </form>
+        <div class="nav-search-suggestions" id="navSearchSuggestions" role="listbox" aria-label="Product suggestions"></div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section style="padding-top:calc(var(--nav-height) + 56px);">
+    <div class="container">
+      <span class="eyebrow">Cart</span>
+      <h1 style="font-size:clamp(1.8rem,3vw,2.4rem); margin-bottom:36px;">Your Cart</h1>
+
+      <div id="cartRoot"></div>
+
+      <div class="trust-bar" data-aos="fade-up" style="margin-top:56px; border-radius:16px; border:1px solid #EDEFF3;">
+        <div class="container" style="padding:0 8px;">
+          <div class="trust-item"><i class="fa-solid fa-lock" aria-hidden="true"></i> Secure Razorpay Checkout</div>
+          <div class="trust-item"><i class="fa-solid fa-file-invoice" aria-hidden="true"></i> GST Invoice Included</div>
+          <div class="trust-item"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> 48-Hr Damage Reporting</div>
+          <div class="trust-item"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i> 2–3 Day Dispatch</div>
+        </div>
+      </div>
+
+      <div class="section-head" data-aos="fade-up" style="margin-top:64px;">
+        <span class="eyebrow">You Might Also Like</span>
+        <h2 style="font-size:1.5rem;">Frequently paired with your cart</h2>
+      </div>
+      <div class="product-grid" id="recommendGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col"><div class="footer-brand"><svg class="logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#F5A623"/><path d="M10 27L20 11L30 27" stroke="#101820" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>VANTAGE MAKHANA</span></div><p class="footer-desc">Growing, roasting, and packing premium phool makhana, flavored fox nut snacks, and makhana flour from Mithila, Bihar.</p><div class="social-row"><a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></div></div>
+      <div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="shop.html">Shop</a></li><li><a href="certifications.html">Certifications</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Account</h4><ul><li><a href="cart.html">Cart</a></li><li><a href="checkout.html">Checkout</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li>hello@vantagemakhana.example</li><li>+91 00000 00000</li><li>Patna, Bihar, India</li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Vantage Makhana. All rights reserved.</span><a href="https://crosscloudai.com" target="_blank" rel="noopener noreferrer" class="footer-credit-link">Built by CrossCloudAI</a></div>
+  </div>
+</footer>
+
+<button class="scroll-top-btn" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+
+<button class="ai-bubble" aria-label="Open chat assistant" aria-expanded="false"><i class="fa-solid fa-robot" aria-hidden="true"></i><span class="ping" aria-hidden="true"></span></button>
+<div class="ai-panel" role="dialog" aria-modal="true" aria-label="Chat assistant" aria-hidden="true">
+  <div class="ai-panel-head"><div class="who"><span class="dot" aria-hidden="true"></span><div><strong>Vantage Assistant</strong><br><small>Product Q&amp;A · usually replies instantly</small></div></div><button class="ai-panel-close" aria-label="Close chat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+  <div class="ai-lang-toggle">
+    <button type="button" data-lang="en" class="active">English</button>
+    <button type="button" data-lang="hi">Hinglish</button>
+  </div>
+  <div class="ai-body"></div>
+  <div class="ai-chip-row"></div>
+  <form class="ai-input-form"><div class="ai-input-row"><input type="text" placeholder="Ask about a product or policy…" aria-label="Type your message"><button type="submit" aria-label="Send"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button></div></form>
+</div>
+
+<script src="assets/js/products-data.js?v9"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="assets/js/main.js?v9"></script>
+<script src="assets/js/cart.js?v9"></script>
+<script src="assets/js/chatflow.js?v9"></script>
+<script src="assets/js/widget.js?v9"></script>
+<script>
+(function () {
+  'use strict';
+  var root = document.getElementById('cartRoot');
+  var SHIPPING_FLAT = 99;
+  var FREE_SHIPPING_THRESHOLD = 2000;
+
+  function money(n) { return '\u20B9' + n.toFixed(0); }
+
+  function render() {
+    var cart = window.VantageCart.get();
+    if (!cart.length) {
+      root.innerHTML = '<div class="glass-card cart-empty"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><h3>Your cart is empty</h3><p style="color:var(--text-muted); margin:10px 0 22px;">Browse the catalog to add roasted makhana, raw grades, and more.</p><a href="shop.html" class="btn btn-accent">Go to Shop</a></div>';
+      return;
+    }
+
+    var lines = cart.map(function (item) {
+      var p = window.VANTAGE_PRODUCTS.find(function (pp) { return pp.id === item.id; });
+      if (!p) return '';
+      var lineTotal = p.price * item.qty;
+      return '' +
+        '<div class="cart-line" data-id="' + p.id + '">' +
+          '<img src="' + p.image + '" alt="' + p.name + '">' +
+          '<div><div class="name">' + p.name + '</div><div class="unit-price">' + money(p.price) + ' / ' + p.unit + '</div></div>' +
+          '<div class="qty-stepper">' +
+            '<button class="neu-btn qty-dec" aria-label="Decrease quantity">−</button>' +
+            '<input type="number" class="qty-input" value="' + item.qty + '" min="1" max="' + p.stock + '" aria-label="Quantity for ' + p.name + '">' +
+            '<button class="neu-btn qty-inc" aria-label="Increase quantity">+</button>' +
+          '</div>' +
+          '<div class="line-total">' + money(lineTotal) + '</div>' +
+          '<button class="cart-remove-btn" aria-label="Remove ' + p.name + '"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>' +
+        '</div>';
+    }).join('');
+
+    var subtotal = window.VantageCart.subtotal();
+    var shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FLAT;
+    var total = subtotal + shipping;
+
+    root.innerHTML = '' +
+      '<div class="cart-layout">' +
+        '<div class="cart-table-wrap">' + lines + '</div>' +
+        '<div class="summary-card glass-card">' +
+          '<h3 style="margin-bottom:20px;">Order Summary</h3>' +
+          '<div class="summary-row"><span>Subtotal</span><span>' + money(subtotal) + '</span></div>' +
+          '<div class="summary-row"><span>Shipping</span><span>' + (shipping === 0 ? 'Free' : money(shipping)) + '</span></div>' +
+          '<div class="summary-row total"><span>Total</span><span>' + money(total) + '</span></div>' +
+          '<p style="font-size:0.8rem; color:var(--text-muted); margin:14px 0 20px;">Final total is recalculated securely at checkout before payment.</p>' +
+          '<a href="checkout.html" class="btn btn-accent btn-block">Proceed to Checkout <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>' +
+          '<a href="shop.html" class="btn btn-outline btn-block mt-32">Continue Shopping</a>' +
+        '</div>' +
+      '</div>';
+
+    bindLineEvents();
+  }
+
+  function bindLineEvents() {
+    root.querySelectorAll('.cart-line').forEach(function (line) {
+      var id = parseInt(line.getAttribute('data-id'), 10);
+      var input = line.querySelector('.qty-input');
+      line.querySelector('.qty-dec').addEventListener('click', function () {
+        window.VantageCart.setQty(id, Math.max(1, parseInt(input.value, 10) - 1));
+        render();
+      });
+      line.querySelector('.qty-inc').addEventListener('click', function () {
+        window.VantageCart.setQty(id, parseInt(input.value, 10) + 1);
+        render();
+      });
+      input.addEventListener('change', function () {
+        window.VantageCart.setQty(id, parseInt(input.value, 10) || 1);
+        render();
+      });
+      line.querySelector('.cart-remove-btn').addEventListener('click', function () {
+        window.VantageCart.remove(id);
+        window.VantageToast('Item removed from cart', 'fa-trash');
+        render();
+      });
+    });
+  }
+
+  render();
+
+  // "You might also like" — show items not already in the cart
+  (function renderRecommendations() {
+    var recGrid = document.getElementById('recommendGrid');
+    var cartIds = window.VantageCart.get().map(function (i) { return i.id; });
+    var picks = window.VANTAGE_PRODUCTS.filter(function (p) { return p.stock > 0 && cartIds.indexOf(p.id) === -1; }).slice(0, 4);
+    recGrid.innerHTML = picks.map(function (p) {
+      return '<div class="product-card" data-aos="fade-up"><a href="product.html?slug=' + p.slug + '" class="thumb"><img src="' + p.image + '" alt="' + p.name + '" loading="lazy"><span class="badge badge-instock">In Stock</span></a><div class="info"><span class="cat">' + p.category + '</span><h3><a href="product.html?slug=' + p.slug + '">' + p.name + '</a></h3><div class="price-row"><div class="price">\u20B9' + p.price + ' <small>/ ' + p.unit + '</small></div><button class="add-cart-btn" data-add-to-cart="' + p.id + '" aria-label="Add ' + p.name + ' to cart"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i></button></div></div></div>';
+    }).join('');
+    window.VantageObserveReveals && window.VantageObserveReveals();
+    recGrid.querySelectorAll('[data-add-to-cart]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        var id = parseInt(btn.getAttribute('data-add-to-cart'), 10);
+        var product = window.VANTAGE_PRODUCTS.find(function (p) { return p.id === id; });
+        window.VantageCart.add(id, 1);
+        window.VantageToast(product.name + ' added to cart', 'fa-cart-shopping');
+        render();
+      });
+    });
+  })();
+})();
+</script>
+</body>
+</html>
